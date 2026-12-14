@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritual — Web UI Kit</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--tx); font-family: var(--ss); }
+  /* Body radial highlight + linen gradient */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 100% 60% at 50% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 30%);
+  }
+  #root { position: relative; z-index: 1; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Primitives.jsx"></script>
+<script type="text/babel" src="Shell.jsx"></script>
+<script type="text/babel" src="Summary.jsx"></script>
+<script type="text/babel" src="Habits.jsx"></script>
+<script type="text/babel" src="Goals.jsx"></script>
+<script type="text/babel" src="People.jsx"></script>
+<script type="text/babel" src="Mood.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const SEED_HABITS = [
+  { id: "h1", name: "Read 20 pages",          category: "Growth",  freq: "daily",    streak: 14, done: true  },
+  { id: "h2", name: "Walk 3 miles",           category: "Health",  freq: "daily",    streak: 6,  done: true  },
+  { id: "h3", name: "10-minute meditation",   category: "Health",  freq: "daily",    streak: 0,  done: false },
+  { id: "h4", name: "Reach out to a friend",  category: "People",  freq: "weekly",   streak: 3,  done: false },
+  { id: "h5", name: "Strength workout",       category: "Health",  freq: "weekdays", streak: 9,  done: false },
+];
+
+const SEED_GOALS = [
+  { id: "g1", name: "Run a 10k",                     category: "Health · Growth",  daysLeft: 22, progress: 64, done: false },
+  { id: "g2", name: "Finish a friend's birthday gift",   category: "People · Family",  daysLeft: 1,  progress: 80, done: false,
+    subtasks: [{ text: "Pick frame", done: true }, { text: "Write the card", done: false }] },
+  { id: "g3", name: "Submit conference talk",        category: "Career",           daysLeft: 5,  progress: 35, done: false },
+  { id: "g4", name: "Read 24 books this year",       category: "Growth",           daysLeft: null, progress: 71, done: false },
+  { id: "g5", name: "Replace winter coat",           category: "Personal",         daysLeft: -3, progress: 50, done: false },
+  { id: "g6", name: "Tax return filed",              category: "Money",            daysLeft: null, progress: 100, done: true },
+];
+
+const SEED_PEOPLE = [
+  { id: "p1", name: "Friend A",      relCat: "Friend",   color: "#7fa342", lastSeen: "2 days ago",   lastContacted: "Apr 26", birthday: "May 12",  metThrough: "College",  occupation: "Designer at a startup",  city: "a city", tags: ["college", "moving-soon"], notes: [
+      { date: "Apr 26", text: "Coffee catch-up. Moving to a new city soon — plan a goodbye." },
+      { date: "Apr 12", text: "Sent the book they asked about." },
+    ]},
+  { id: "p2", name: "Coworker A",        relCat: "Coworker", color: "#2f7fd4", lastSeen: "1 week ago",   lastContacted: "Apr 21", birthday: "Aug 30",  metThrough: "Work",     occupation: "Eng manager",          city: "a city",  tags: ["1:1s"],         notes: [
+      { date: "Apr 21", text: "Career chat — thinking about going IC again." },
+    ]},
+  { id: "p3", name: "Mom",       relCat: "Family",   color: "#c94d78", lastSeen: "Today",        lastContacted: "Apr 28", birthday: "Sep 05",  metThrough: "Family",   occupation: "Retired",              city: "a city",  tags: ["weekly call"],  notes: [
+      { date: "Apr 28", text: "Called. She got the photo I sent." },
+    ]},
+  { id: "p4", name: "Mentor A",     relCat: "Mentor",   color: "#6f67d4", lastSeen: "3 weeks ago",  lastContacted: "Apr 06", birthday: null,        metThrough: "Conference", occupation: "VP Eng",              city: "a city",   tags: ["mentor", "quarterly"], notes: [] },
+  { id: "p5", name: "Friend B",      relCat: "Friend",   color: "#18976f", lastSeen: "5 days ago",   lastContacted: "Apr 23", birthday: "Jan 17",  metThrough: "Climbing",   occupation: "Architect",           city: "a city", tags: ["climbing"],     notes: [] },
+  { id: "p6", name: "Partner",        relCat: "Partner",  color: "#a86812", lastSeen: "Today",        lastContacted: "Apr 28", birthday: "Mar 03",  metThrough: "Friend of friend", occupation: "PM",        city: "a city", tags: ["partner"],      notes: [
+      { date: "Apr 28", text: "Tried the new ramen place. Verdict: pretty good." },
+    ]},
+];
+
+function App() {
+  const [tab, setTab] = useState("summary");
+  const [habits, setHabits] = useState(SEED_HABITS);
+  const [goals, setGoals]   = useState(SEED_GOALS);
+  const [people, setPeople] = useState(SEED_PEOPLE);
+  const [openPersonId, setOpenPersonId] = useState(null);
+  const [mood, setMood] = useState(4);
+  const [moodNote, setMoodNote] = useState("");
+  const [moodCats, setMoodCats] = useState({ work: 4, social: 5, health: 3, growth: 4 });
+
+  const toggleHabit = (id) => setHabits((hs) => hs.map((h) => h.id === id ? { ...h, done: !h.done, streak: h.done ? Math.max(0, h.streak - 1) : h.streak + 1 } : h));
+  const toggleGoal  = (id) => setGoals((gs) => gs.map((g) => g.id === id ? { ...g, done: !g.done } : g));
+
+  const goalsDueSoon = goals.filter((g) => !g.done && g.daysLeft != null && g.daysLeft <= 7).length;
+
+  let content;
+  if (tab === "summary") content = <Summary habits={habits} onToggleHabit={toggleHabit} mood={mood} onSetMood={setMood} goals={goals} onOpenGoals={() => setTab("goals")} />;
+  else if (tab === "habits") content = <Habits habits={habits} onToggleHabit={toggleHabit} onAdd={() => {}} />;
+  else if (tab === "goals")  content = <Goals goals={goals} onToggleGoal={toggleGoal} onAdd={() => {}} />;
+  else if (tab === "people") content = <People people={people} openId={openPersonId} onOpen={setOpenPersonId} onBack={() => setOpenPersonId(null)} onAdd={() => {}} />;
+  else if (tab === "mood")   content = <Mood mood={mood} onSetMood={setMood} note={moodNote} onSetNote={setMoodNote} cats={moodCats} onSetCat={(k, v) => setMoodCats({ ...moodCats, [k]: v })} />;
+  else {
+    content = (
+      <div>
+        <PageTitle title={TABS.find((t) => t.id === tab)?.label || tab} />
+        <Card padding={32}>
+          <div style={{ fontSize: 14, color: "var(--tx3)", lineHeight: 1.5, textAlign: "center" }}>
+            <div style={{ fontFamily: "var(--sf)", fontSize: 20, color: "var(--tx2)", marginBottom: 8 }}>
+              Not implemented in this UI kit
+            </div>
+            This screen shares patterns with the others — compose <code style={{ fontFamily: "ui-monospace, monospace", fontSize: 13, color: "var(--tx)" }}>{`<Card>`}</code> with the right content.
+          </div>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <AppShell active={tab} onNavigate={(t) => { setTab(t); setOpenPersonId(null); }} goalsDueSoon={goalsDueSoon}>
+      {content}
+    </AppShell>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

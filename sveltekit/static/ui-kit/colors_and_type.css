@@ -1,0 +1,232 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * Ritual — Colors & Type
+ * Lifted from Ritual App/ritual.css (lines 1–150) and DESIGN_SYSTEM.md.
+ * Two type families: Fraunces (display) + Plus Jakarta Sans (UI).
+ * Warm linen palette with olive-green accent and full semantic ramp.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap');
+
+:root {
+	/* ── Type families ────────────────────────────────────────────────────── */
+	--sf: 'Fraunces', Georgia, 'Times New Roman', serif;
+	--ss: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+	/* ── Type scale ───────────────────────────────────────────────────────── */
+	--text-xs: 10px;
+	--text-2xs: 11px;
+	--text-sm: 12px;
+	--text-base: 14px;
+	--text-md: 15px;
+	--text-lg: 18px;
+	--text-xl: 20px;
+	--text-2xl: 26px;
+	--text-3xl: 30px;
+	--text-4xl: 36px;
+
+	/* ── Line heights ─────────────────────────────────────────────────────── */
+	--lh-tight: 1.12;
+	--lh-snug: 1.25;
+	--lh-normal: 1.45;
+	--lh-relaxed: 1.6;
+
+	/* ── Spacing (4px base) ───────────────────────────────────────────────── */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-7: 28px;
+	--space-8: 32px;
+	--space-9: 40px;
+	--space-10: 48px;
+
+	/* ── Radii ────────────────────────────────────────────────────────────── */
+	--radius-sm: 8px;
+	--radius-md: 10px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-2xl: 20px;
+	--radius-pill: 999px;
+	--surface-radius: 18px;
+	--chrome-radius: 22px;
+
+	/* ── Surfaces — warm linen light ──────────────────────────────────────── */
+	--bg: #f2efe6;
+	--bg2: #e6e2d8;
+	--bg3: #fbf8f2;
+	--bg-soft: #f7f4ec;
+	--bg-elev: #ebe7dd;
+	--tx: #171512;
+	--tx2: #5a5852;
+	--tx3: #8e8b84;
+	--bd: rgba(0, 0, 0, 0.09);
+	--bd2: rgba(0, 0, 0, 0.15);
+	--shadow-sm: 0 8px 28px rgba(22, 18, 12, 0.07);
+	--shadow-md: 0 20px 52px rgba(22, 18, 12, 0.11);
+
+	/* ── Primary green (olive) — actions, progress, positive emphasis ────── */
+	--g50: #e2eed0;
+	--g300: #9ac45e;
+	--g400: #4f7f1c;
+	--g500: #7fa342;
+	--g600: #2f5610;
+	--g700: #27450d;
+	--g800: #1f3a0a;
+	--g400-muted: color-mix(in srgb, var(--g400) 42%, transparent);
+	--accent: var(--g400);
+	--accent-ink: #fff;
+
+	/* Focus rings (derived from green) */
+	--focus-ring: color-mix(in srgb, var(--g400) 22%, transparent);
+	--focus-ring-strong: color-mix(in srgb, var(--g400) 32%, transparent);
+	--focus-ring-inset: color-mix(in srgb, var(--g400) 16%, transparent);
+	--shadow-focus: 0 0 0 2px var(--focus-ring);
+	--shadow-focus-strong: 0 0 0 2px var(--focus-ring-strong);
+	--shadow-accent-glow: 0 2px 8px color-mix(in srgb, var(--g400) 22%, transparent);
+
+	/* ── Semantic ramps — 50 (light bg) / 400 (primary) / 600 (dark/hover) ─ */
+	--t50: #dff5ec;
+	--t400: #18976f;
+	--t600: #0c6b4f; /* Teal — secondary, links */
+	--r50: #fce8e8;
+	--r400: #d94a48;
+	--r600: #9a2f2e; /* Red  — destructive/error */
+	--a50: #f8ebd8;
+	--a400: #a86812;
+	--a600: #7a4a0a;
+	--a700: #5c3d08; /* Amber */
+	--b50: #e3eefc;
+	--b400: #2f7fd4;
+	--b600: #155a9e;
+	--b700: #0f4a85; /* Blue — info/career */
+	--p50: #eceafd;
+	--p400: #6f67d4;
+	--p600: #4a42b0; /* Purple — insights */
+	--pk50: #f8e8ef;
+	--pk400: #c94d78; /* Pink */
+
+	/* Brand accents */
+	--linkedin: #0a66c2;
+	--indigo: #6366f1;
+	--indigo-light: rgba(99, 102, 241, 0.12);
+	--indigo-dark: #4338ca;
+
+	--form-row-gap: var(--space-3);
+}
+
+/* ── Dark mode ──────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #131311;
+		--bg2: #1b1b19;
+		--bg3: #222220;
+		--bg-soft: #161614;
+		--bg-elev: #1e1e1c;
+		--tx: #f2f0ea;
+		--tx2: #9c9a94;
+		--tx3: #6a6862;
+		--bd: rgba(255, 255, 255, 0.08);
+		--bd2: rgba(255, 255, 255, 0.14);
+		--shadow-sm: 0 10px 32px rgba(0, 0, 0, 0.24);
+		--shadow-md: 0 22px 58px rgba(0, 0, 0, 0.34);
+		/* Slightly brighter green on charcoal for contrast */
+		--g50: #1a2216;
+		--g300: #5fa024;
+		--g400: #6eb838;
+		--g500: #7ec94a;
+		--g600: #8fd65a;
+		--g700: #a8e070;
+		--g800: #c8f0a8;
+	}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Semantic typography aliases (h1 / h2 / body / caption / mono)
+ * Use these on element selectors so HTML reads cleanly.
+ * ───────────────────────────────────────────────────────────────────────── */
+html {
+	font-family: var(--ss);
+	color: var(--tx);
+}
+body {
+	font-family: var(--ss);
+	color: var(--tx);
+	background: var(--bg);
+	font-size: var(--text-base);
+	line-height: var(--lh-normal);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+h1,
+.h1 {
+	font-family: var(--sf);
+	font-size: var(--text-4xl);
+	font-weight: 500;
+	line-height: var(--lh-tight);
+	letter-spacing: -0.03em;
+	color: var(--tx);
+}
+h2,
+.h2 {
+	font-family: var(--sf);
+	font-size: var(--text-2xl);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	color: var(--tx);
+}
+h3,
+.h3 {
+	font-family: var(--sf);
+	font-size: var(--text-xl);
+	font-weight: 600;
+	line-height: var(--lh-snug);
+	color: var(--tx);
+}
+h4,
+.h4 {
+	font-family: var(--sf);
+	font-size: var(--text-lg);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--tx);
+}
+
+p,
+.body {
+	font-family: var(--ss);
+	font-size: var(--text-base);
+	line-height: var(--lh-normal);
+	color: var(--tx);
+}
+.body-lg {
+	font-size: var(--text-md);
+	line-height: var(--lh-relaxed);
+	color: var(--tx2);
+}
+.body-sm {
+	font-size: var(--text-sm);
+	line-height: var(--lh-normal);
+	color: var(--tx2);
+}
+.caption {
+	font-size: var(--text-xs);
+	color: var(--tx3);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-weight: 700;
+}
+.stat-number {
+	font-family: var(--sf);
+	font-size: var(--text-xl);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+code,
+.mono {
+	font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	font-size: var(--text-sm);
+}
